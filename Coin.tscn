@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://ds6gky54yxq8t"]
+
+[ext_resource type="Script" uid="uid://bug68dfk4o7al" path="res://Coin.gd" id="1_ou7jl"]
+[ext_resource type="Texture2D" uid="uid://thix4crpervi" path="res://coin.png" id="2_ufda5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fj540"]
+radius = 11.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kjs0g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ufda5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Coin" type="Area2D"]
+script = ExtResource("1_ou7jl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(68, 68)
+shape = SubResource("CircleShape2D_fj540")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(68.00001, 68)
+scale = Vector2(0.02837838, 0.027702704)
+sprite_frames = SubResource("SpriteFrames_kjs0g")
+autoplay = "default"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
